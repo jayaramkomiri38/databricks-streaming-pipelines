@@ -1,0 +1,31 @@
+# Staging Environment Configuration
+
+application:
+  name: databricks-streaming-pipelines
+  environment: staging
+
+databricks:
+  workspace_url: https://your-workspace-staging.cloud.databricks.com
+  cluster_id: staging-cluster-id
+  dbfs_mount: /mnt/staging-data
+
+streaming:
+  kafka:
+    brokers: kafka-staging:9092
+    topic: staging_events
+    starting_offsets: latest
+    max_offsets_per_trigger: 500000
+  
+  checkpoint_path: /mnt/staging-data/checkpoints
+  output_path: /mnt/staging-data/streaming_output
+  processing_time: 60 seconds
+  watermark: 15 minutes
+
+pipelines:
+  dlt_path: /Workspace/Staging/pipelines
+  target_schema: staging_target
+  storage_location: /mnt/staging-data/dlt
+
+logging:
+  level: INFO
+  format: json

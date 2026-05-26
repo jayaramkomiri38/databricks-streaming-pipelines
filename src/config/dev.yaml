@@ -1,0 +1,31 @@
+# Development Environment Configuration
+
+application:
+  name: databricks-streaming-pipelines
+  environment: dev
+
+databricks:
+  workspace_url: https://your-workspace.cloud.databricks.com
+  cluster_id: your-cluster-id
+  dbfs_mount: /mnt/data
+
+streaming:
+  kafka:
+    brokers: localhost:9092
+    topic: dev_events
+    starting_offsets: latest
+    max_offsets_per_trigger: 100000
+  
+  checkpoint_path: /mnt/data/checkpoints
+  output_path: /mnt/data/streaming_output
+  processing_time: 30 seconds
+  watermark: 10 minutes
+
+pipelines:
+  dlt_path: /Workspace/Users/user@company.com/pipelines
+  target_schema: dev_target
+  storage_location: /mnt/data/dlt
+
+logging:
+  level: INFO
+  format: json

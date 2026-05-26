@@ -1,0 +1,31 @@
+# Production Environment Configuration
+
+application:
+  name: databricks-streaming-pipelines
+  environment: prod
+
+databricks:
+  workspace_url: https://your-workspace-prod.cloud.databricks.com
+  cluster_id: prod-cluster-id
+  dbfs_mount: /mnt/prod-data
+
+streaming:
+  kafka:
+    brokers: kafka-prod-1:9092,kafka-prod-2:9092,kafka-prod-3:9092
+    topic: prod_events
+    starting_offsets: latest
+    max_offsets_per_trigger: 1000000
+  
+  checkpoint_path: /mnt/prod-data/checkpoints
+  output_path: /mnt/prod-data/streaming_output
+  processing_time: 120 seconds
+  watermark: 30 minutes
+
+pipelines:
+  dlt_path: /Workspace/Production/pipelines
+  target_schema: prod_target
+  storage_location: /mnt/prod-data/dlt
+
+logging:
+  level: WARNING
+  format: json
